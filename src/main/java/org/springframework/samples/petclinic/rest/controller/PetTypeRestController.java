@@ -55,6 +55,7 @@ public class PetTypeRestController implements PettypesApi {
         if (petTypes.isEmpty()) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
+        petTypes.get(0).setName("HA"); // To test build cache effectiveness
         return new ResponseEntity<>(petTypeMapper.toPetTypeDtos(petTypes), HttpStatus.OK);
     }
 

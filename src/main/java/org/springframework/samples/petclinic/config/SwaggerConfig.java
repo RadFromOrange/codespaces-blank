@@ -17,16 +17,17 @@
 package org.springframework.samples.petclinic.config;
 
 
+import java.util.Collections;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import java.util.Collections;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.License;
+import io.swagger.v3.oas.models.servers.Server;
 
 /**
  * Java config for springdoc-openapi API documentation library
@@ -40,6 +41,7 @@ public class SwaggerConfig {
     OpenAPI customOpenAPI() {
         return new OpenAPI()
             .components(new Components())
+            .addServersItem(new Server().url("https://sturdy-space-yodel-wg5w44r9jqpcvjjw-9966.app.github.dev/petclinic/"))
             .info(new Info()
                 .title("REST Petclinic backend API documentation")
                 .version("1.0")
